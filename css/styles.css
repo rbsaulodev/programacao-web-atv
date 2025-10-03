@@ -493,14 +493,33 @@ p {
   background-color: rgba(236, 236, 240, 0.3);
 }
 
-.register-card {
-  max-width: 500px;
-  margin: 0 auto;
+/* NOVO: Container para os formulários */
+.forms-container {
+    display: flex;
+    flex-direction: column; /* Empilha em telas pequenas */
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.form-card {
+  width: 100%;
   background-color: var(--card);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
+
+/* NOVO: Layout lado a lado para telas maiores */
+@media (min-width: 1024px) {
+    .forms-container {
+        flex-direction: row; /* Lado a lado */
+    }
+    .form-card {
+        flex: 1; /* Faz com que ambos os cards ocupem o espaço disponível igualmente */
+    }
+}
+
 
 .card-header {
   padding: 2rem 2rem 1rem;
@@ -518,8 +537,8 @@ p {
 }
 
 /* Form Styles */
-.register-form {
-  padding: 0 2rem 1rem;
+.form-content { /* Renomeado de .register-form para .form-content */
+  padding: 0 2rem 2rem;
 }
 
 .form-group {
@@ -565,6 +584,7 @@ p {
   color: var(--destructive);
   font-size: 0.875rem;
   margin-top: 0.25rem;
+  min-height: 1.2em; /* Garante que o layout não "pule" ao exibir o erro */
 }
 
 .error-message.show {
@@ -574,6 +594,8 @@ p {
 .form-footer {
   padding: 1rem 2rem 2rem;
   text-align: center;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
 }
 
 .form-footer p {
